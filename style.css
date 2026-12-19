@@ -1,8 +1,17 @@
-body{
+* {
+    box-sizing: border-box;
+}
+
+body {
     display: flex;
     justify-content: center;
-    background-color: #7044bd;
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: linear-gradient(135deg, #5b34a8, #7044bd 50%, #8a5fd6);
+    background-attachment: fixed;
 }
+
 #todo {
     display: flex;
     flex-direction: column;
@@ -10,60 +19,150 @@ body{
     width: 600px;
     max-width: calc(100% - 32px);
     min-height: calc(100vh - 100px);
-    height: auto;
-    padding-bottom: 30px;
-    box-sizing: border-box;
-    border: 1px solid black;
-    border-radius: 30px;
+    padding: 10px 0 30px;
     margin: 50px auto;
-    background: linear-gradient(#9e79e1, #f8e8ff);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    background: linear-gradient(#a98ae6, #f8e8ff);
+    box-shadow: 0 20px 50px rgba(40, 15, 90, 0.35);
 }
-#heading{
+
+#heading {
     color: rgb(61, 30, 85);
     font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 24px 0 20px;
 }
-#input{
-    border-radius: 15px ;
-    box-sizing: border-box;
-    width: 400px;
-    height: 60px;
-    border: 1px ;
-    font-size: 20px;
-    font-family: inherit
-}
-#btn{
-    background-color: #7044bd;
-    height: 60px;
-    color: white;
-    border-radius: 15px;
-    border: 1px;
-    width: 100px;
-    font-size: 16px;
-    font-family: inherit;
-}
-#mid{
+
+#mid {
     display: flex;
-    gap: 10px
+    gap: 10px;
+    width: 85%;
 }
+
+#input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    padding: 0 18px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    background: white;
+    color: #3d1e55;
+    font-size: 18px;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(89, 54, 154, 0.15);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#input::placeholder {
+    color: #a592c4;
+}
+
+#input:focus {
+    outline: none;
+    border-color: #7044bd;
+    box-shadow: 0 0 0 4px rgba(112, 68, 189, 0.2);
+}
+
+#btn {
+    height: 56px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #7044bd, #8a5fd6);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(112, 68, 189, 0.4);
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+#btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 6px 16px rgba(112, 68, 189, 0.5);
+}
+
+#btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(112, 68, 189, 0.4);
+}
+
 #olist {
     list-style: none;
     padding: 0;
+    margin: 20px 0 0;
     width: 85%;
 }
+
 #olist li {
+    position: relative;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     margin: 10px 0;
+    padding: 14px 20px;
+    min-height: 60px;
     text-align: left;
-    justify-content: flex-start;
     background: white;
-    /* border: none; */
+    color: #3d1e55;
     border-left: 5px solid #956de0;
     border-radius: 12px;
-    font-size: 30px;
-    padding: 15px 20px;
-    min-height: 60px;
-    box-shadow: 10px 4px 12px #59369a20;
-    box-sizing: border-box;
+    font-size: 22px;
+    box-shadow: 0 4px 12px rgba(89, 54, 154, 0.15);
     overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    animation: slideIn 0.25s ease-out;
+}
+
+#olist li::after {
+    content: "\2715";
+    flex-shrink: 0;
+    font-size: 16px;
+    color: #c9b8e8;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+}
+
+#olist li:hover {
+    transform: translateX(4px);
+    border-left-color: #e05a7a;
+    box-shadow: 0 6px 18px rgba(89, 54, 154, 0.25);
+}
+
+#olist li:hover::after {
+    opacity: 1;
+    color: #e05a7a;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    #heading {
+        font-size: 32px;
+    }
+
+    #olist li {
+        font-size: 18px;
+    }
+
+    #btn {
+        padding: 0 14px;
+    }
 }
